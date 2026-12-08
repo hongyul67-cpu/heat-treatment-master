@@ -8,17 +8,17 @@
 <title>🔥 열처리 마스터</title>
 <style>
 :root{
-  --bg:#0f1216; --bg2:#171c24; --card:#1d232d; --card2:#242c38;
-  --line:#2f3a48; --ink:#eef3f8; --sub:#9fb0c3; --dim:#67788c;
-  --hot:#ff6a2b; --hot2:#ffb02e; --glow:#ff8a3d;
-  --ok:#37d67a; --no:#ff5470; --blue:#3aa0ff; --gold:#ffd24a; --purple:#b57cff;
+  --bg:#f6f7fb; --bg2:#f3f5fa; --card:#ffffff; --card2:#f3f5fa;
+  --line:#e8ebf2; --ink:#2b2f3a; --sub:#5f667a; --dim:#5f667a;
+  --hot:#ff540c; --hot2:#c77c00; --glow:#f56100;
+  --ok:#22a459; --no:#ff4a67; --blue:#1b91ff; --gold:#b08400; --purple:#a968ff;
   --r:16px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{
   font-family:"Pretendard","Malgun Gothic",system-ui,sans-serif;
-  background:radial-gradient(1200px 600px at 50% -10%,#1c2431 0%,var(--bg) 55%);
+  background:radial-gradient(1200px 600px at 50% -10%,#edf0f5 0%,var(--bg) 55%);
   color:var(--ink); min-height:100vh; overflow-x:hidden;
 }
 button{font-family:inherit;cursor:pointer;border:none;color:inherit}
@@ -26,14 +26,14 @@ button{font-family:inherit;cursor:pointer;border:none;color:inherit}
 .hidden{display:none!important}
 
 /* ===== Header ===== */
-header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(15,18,22,.96),rgba(15,18,22,.7));
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(245,246,248,.96),rgba(245,246,248,.7));
   backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hbar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
 .logo{font-size:1.35rem;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
 .logo .fire{filter:drop-shadow(0 0 8px var(--glow))}
 .hspacer{flex:1}
 .pts{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:800;font-size:.9rem;color:var(--gold)}
-.pts b{color:#fff}
+.pts b{color:#2b2f3a}
 
 /* ===== Home ===== */
 .hero{text-align:center;padding:26px 10px 8px}
@@ -44,15 +44,15 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(1
 .menu{background:linear-gradient(160deg,var(--card),var(--card2));border:1px solid var(--line);
   border-radius:var(--r);padding:20px;text-align:left;transition:.15s;position:relative;overflow:hidden}
 .menu:active{transform:scale(.98)}
-.menu:hover{border-color:var(--hot);box-shadow:0 8px 26px rgba(255,106,43,.14)}
+.menu:hover{border-color:var(--hot);box-shadow:0 8px 26px rgba(255,84,12,.14)}
 .menu .ic{font-size:2.1rem}
 .menu h3{margin:.4em 0 .2em;font-size:1.15rem;font-weight:800}
 .menu p{margin:0;color:var(--sub);font-size:.86rem;line-height:1.5}
 .menu .tag{position:absolute;top:14px;right:14px;font-size:.68rem;font-weight:800;padding:3px 8px;border-radius:999px}
-.tag.learn{background:rgba(58,160,255,.16);color:var(--blue)}
-.tag.sim{background:rgba(255,106,43,.18);color:var(--hot2)}
-.tag.game{background:rgba(181,124,255,.16);color:var(--purple)}
-.tag.test{background:rgba(55,214,122,.16);color:var(--ok)}
+.tag.learn{background:rgba(27,145,255,.16);color:var(--blue)}
+.tag.sim{background:rgba(255,84,12,.18);color:var(--hot2)}
+.tag.game{background:rgba(169,104,255,.16);color:var(--purple)}
+.tag.test{background:rgba(34,164,89,.16);color:var(--ok)}
 
 /* ===== Common ===== */
 .view{animation:fade .25s ease}
@@ -61,11 +61,11 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(1
 .secttl{font-size:1.4rem;font-weight:900;margin:6px 0 4px}
 .sectsub{color:var(--sub);margin:0 0 18px;font-size:.9rem}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
-.btn{background:linear-gradient(135deg,var(--hot),var(--hot2));color:#1a0f06;font-weight:900;
-  border-radius:12px;padding:13px 20px;font-size:1rem;box-shadow:0 6px 18px rgba(255,138,61,.25)}
+.btn{background:linear-gradient(135deg,var(--hot),var(--hot2));color:#fbf7f3;font-weight:900;
+  border-radius:12px;padding:13px 20px;font-size:1rem;box-shadow:0 6px 18px rgba(245,97,0,.25)}
 .btn:active{transform:translateY(1px)}
 .btn.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
-.btn.blue{background:linear-gradient(135deg,#2b7fff,#4db6ff);color:#04121f}
+.btn.blue{background:linear-gradient(135deg,#2b7fff,#008ef0);color:#f3f7fa}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .pill{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.78rem;font-weight:700;color:var(--sub)}
 
@@ -73,19 +73,19 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(1
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;-webkit-overflow-scrolling:touch}
 .chips::-webkit-scrollbar{display:none}
 .chip{white-space:nowrap;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:8px 15px;font-weight:700;font-size:.86rem;color:var(--sub);flex:0 0 auto}
-.chip.on{background:var(--hot);color:#1a0f06;border-color:var(--hot)}
+.chip.on{background:var(--hot);color:#fbf7f3;border-color:var(--hot)}
 .lesson h3{font-size:1.25rem;margin:.1em 0 .5em;color:var(--hot2)}
 .lesson p{line-height:1.75;color:var(--ink);margin:.5em 0}
 .lesson .lead{color:var(--sub)}
 .deftable{width:100%;border-collapse:collapse;margin:12px 0;font-size:.9rem}
 .deftable th,.deftable td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
 .deftable th{background:var(--card2);color:var(--hot2);font-weight:800;white-space:nowrap}
-.deftable tr:nth-child(even) td{background:rgba(255,255,255,.02)}
-.kbox{background:rgba(255,106,43,.08);border-left:4px solid var(--hot);border-radius:8px;padding:12px 14px;margin:14px 0;line-height:1.7}
+.deftable tr:nth-child(even) td{background:rgba(43,47,58,.02)}
+.kbox{background:rgba(255,84,12,.08);border-left:4px solid var(--hot);border-radius:8px;padding:12px 14px;margin:14px 0;line-height:1.7}
 .kbox b{color:var(--hot2)}
 .lfig{margin:6px 0 16px}
 .lfig figcaption{color:var(--sub)}
-.note{background:rgba(58,160,255,.08);border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin:14px 0;line-height:1.7;font-size:.92rem}
+.note{background:rgba(27,145,255,.08);border-left:4px solid var(--blue);border-radius:8px;padding:12px 14px;margin:14px 0;line-height:1.7;font-size:.92rem}
 
 /* cooling speed bar */
 .speedbar{display:flex;flex-direction:column;gap:8px;margin:14px 0}
@@ -101,15 +101,15 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(1
 .simctl label{display:block;font-weight:800;font-size:.85rem;margin:14px 0 7px;color:var(--sub)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;min-width:64px;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 6px;font-weight:800;font-size:.82rem;color:var(--sub)}
-.seg button.on{background:var(--hot);color:#1a0f06;border-color:var(--hot)}
-.seg button.on.cool{background:var(--blue);color:#04121f;border-color:var(--blue)}
+.seg button.on{background:var(--hot);color:#fbf7f3;border-color:var(--hot)}
+.seg button.on.cool{background:var(--blue);color:#f3f7fa;border-color:var(--blue)}
 input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .tempread{font-size:1.05rem;font-weight:900;color:var(--hot2)}
 
 /* furnace */
-.furnace{background:#0a0d11;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;position:relative;overflow:hidden}
-.piece{width:120px;height:26px;margin:26px auto;border-radius:5px;background:#3a4453;position:relative;transition:background .4s,box-shadow .4s;border:1px solid #566}
-.piece .hole{position:absolute;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#0a0d11;border:1px solid #566}
+.furnace{background:#f6f7fa;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;position:relative;overflow:hidden}
+.piece{width:120px;height:26px;margin:26px auto;border-radius:5px;background:#dce0e7;position:relative;transition:background .4s,box-shadow .4s;border:1px solid #566}
+.piece .hole{position:absolute;top:50%;transform:translateY(-50%);width:14px;height:14px;border-radius:50%;background:#f6f7fa;border:1px solid #566}
 .piece .hole.a{left:26px}.piece .hole.b{right:26px}
 .gauge{font-size:2.2rem;font-weight:900;margin:6px 0}
 .gauge small{font-size:.9rem;color:var(--sub);font-weight:700}
@@ -117,7 +117,7 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .hrcbig{font-size:1.05rem;font-weight:800;margin-top:10px}
 .spark{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--hot2);pointer-events:none}
 #simResult{line-height:1.7}
-.diagram{width:100%;height:180px;background:#0a0d11;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.diagram{width:100%;height:180px;background:#f6f7fa;border:1px solid var(--line);border-radius:12px;margin-top:12px}
 
 /* ===== Game ===== */
 .gamehud{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}
@@ -128,8 +128,8 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .opts{display:grid;gap:10px}
 .opt{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:15px;font-weight:700;font-size:1rem;text-align:left;transition:.12s}
 .opt:active{transform:scale(.98)}
-.opt.correct{background:rgba(55,214,122,.2);border-color:var(--ok);color:#c9ffdf}
-.opt.wrong{background:rgba(255,84,112,.18);border-color:var(--no);color:#ffd4dc}
+.opt.correct{background:rgba(34,164,89,.2);border-color:var(--ok);color:#205536}
+.opt.wrong{background:rgba(255,74,103,.18);border-color:var(--no);color:#4f1e27}
 .progress{height:8px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:16px;border:1px solid var(--line)}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--hot2));transition:width .3s}
 
@@ -137,7 +137,7 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .matchwrap{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mcol{display:flex;flex-direction:column;gap:10px}
 .mitem{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;font-weight:700;font-size:.92rem;text-align:center;transition:.12s}
-.mitem.sel{border-color:var(--hot);background:rgba(255,106,43,.15)}
+.mitem.sel{border-color:var(--hot);background:rgba(255,84,12,.15)}
 .mitem.done{opacity:.35;pointer-events:none;border-color:var(--ok)}
 
 /* result / clear */
@@ -145,7 +145,7 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .result .big{font-size:3rem;font-weight:900;margin:10px 0}
 .grade{font-size:1.3rem;font-weight:900}
 .clearbanner{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;
-  background:rgba(6,8,11,.82);z-index:80;animation:fade .3s}
+  background:rgba(247,249,251,.82);z-index:80;animation:fade .3s}
 .clearbanner .txt{font-size:2.4rem;font-weight:900;color:var(--hot2);text-shadow:0 0 24px var(--glow);animation:pop .5s}
 @keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 
@@ -160,10 +160,10 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .field input,.field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);font-size:1rem;font-family:inherit}
 .numgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .numgrid button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 0;font-weight:800;font-size:.9rem;color:var(--sub)}
-.numgrid button.on{background:var(--hot);color:#1a0f06;border-color:var(--hot)}
+.numgrid button.on{background:var(--hot);color:#fbf7f3;border-color:var(--hot)}
 #cardOut{background:linear-gradient(160deg,#fff,#f2f5f9);color:#12212f;border-radius:16px;padding:22px;margin-top:16px}
 #cardOut h3{margin:0 0 4px;color:#c0491a}
-#cardOut .crow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #cbd5e1;font-size:.95rem}
+#cardOut .crow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #324358;font-size:.95rem}
 #cardOut .crow b{color:#0f172a}
 #cardOut .score{font-size:2rem;font-weight:900;color:#c0491a;text-align:center;margin:10px 0}
 .confetti{position:fixed;width:9px;height:14px;top:-20px;z-index:85;pointer-events:none}
@@ -180,6 +180,26 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .vlinkrow button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 13px;font-weight:800;font-size:.82rem;color:var(--sub)}
 .vmemo{width:100%;margin-top:10px;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--ink);font-size:.9rem;font-family:inherit;line-height:1.6;resize:vertical;min-height:78px}
 footer{text-align:center;color:var(--dim);font-size:.78rem;padding:24px 0 10px}
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn.sec:not(:disabled){box-shadow:0 4px 0 #dfe3ec}
+  .btn.green:not(:disabled){box-shadow:0 4px 0 #11803a}
+  .btn.red:not(:disabled){box-shadow:0 4px 0 #b8304a}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+  /* 수업 슬라이드 칠판은 예전 어두운 변수 그대로 */
+  #bp,#bp-menu,.bp-ov{--bg:#0f1216;--bg2:#171c24;--card:#1d232d;--card2:#242c38;--line:#2f3a48;--ink:#eef3f8;--sub:#9fb0c3;--dim:#67788c;--hot:#ff6a2b;--hot2:#ffb02e;--glow:#ff8a3d;--ok:#37d67a;--no:#ff5470;--blue:#3aa0ff;--gold:#ffd24a;--purple:#b57cff;--r:16px}
 </style>
 </head>
 <body>
