@@ -13,7 +13,7 @@ var C = { ink:'#111827', dim:'#6b7280', red:'#dc2626', blue:'#2563eb',
 
 function svg(w, h, body){
   /* 흰 종이 바탕 — 공용 뷰어(board-pro)의 그림 칸이 어두워 바탕이 없으면 검은 글자가 사라진다(그림18) */
-  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" style="max-height:38vh" '
+  return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="100%" ' /* 높이는 뷰어(board-pro)에 맡긴다 — 인라인 max-height 는 뷰어가 그림칸을 조이는 규칙을 이겨 그림 아래가 잘렸다(12-08 검수) */
        + 'xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">'
        + '<defs><marker id="ar" markerWidth="9" markerHeight="9" refX="8" refY="3" orient="auto">'
        + '<path d="M0,0 L8,3 L0,6 z" fill="' + C.ink + '"/></marker></defs>'
@@ -516,9 +516,9 @@ var LESSON = [
     tx(283, 97, '탄소 많을수록 — 파열이 많고 화려', {size:12.5}) +
     tx(283, 118, '탄소 적을수록 — 곧고 단순한 선', {size:12.5}) +
     tx(260, 158, '조직시험 — 잘라 연마 → 부식액(나이탈) → 현미경', {a:'middle', size:15, b:1, c:C.green}) +
-    box(25, 174, 465, 66, '#fef2f2', C.red) +
-    tx(260, 198, '안전 — 800℃ 넘는 노와 기름을 다룬다', {a:'middle', b:1, size:16, c:C.red}) +
-    tx(260, 220, '방열장갑 · 보안경 · 집게  ·  기름에 물이 들어가면 튄다', {a:'middle', size:13.5}) +
+    box(25, 170, 465, 80, '#fef2f2', C.red) +
+    tx(260, 194, '안전 — 800℃ 넘는 노와 기름을 다룬다', {a:'middle', b:1, size:16, c:C.red}) +
+    tx(260, 216, '방열장갑 · 보안경 · 집게  ·  기름에 물이 들어가면 튄다', {a:'middle', size:13.5}) +
     tx(260, 238, '기름 화재에 물 금지 — 반드시 소화기(B급)', {a:'middle', size:13, c:C.red, b:1})),
   cap:'열처리는 결과가 눈에 안 보인다 — 그래서 확인 방법을 알아야 한다',
   pts:[
