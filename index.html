@@ -97,6 +97,7 @@ header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg,rgba(2
 
 /* ===== Simulator ===== */
 .simgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.simctl{min-width:0;margin:0}
 @media(max-width:640px){.simgrid{grid-template-columns:1fr}}
 .simctl label{display:block;font-weight:800;font-size:.85rem;margin:14px 0 7px;color:var(--sub)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
@@ -269,19 +270,19 @@ footer{text-align:center;color:var(--dim);font-size:.78rem;padding:24px 0 10px}
 <section id="sim" class="view hidden">
   <button class="back" onclick="go('home')">🏠 처음으로</button>
   <div class="secttl">🔥 열처리로 시뮬레이터</div>
-  <p class="sectsub">수업 시연용. 조건을 바꾸면 조직과 경도가 어떻게 달라지는지 보여줍니다.</p>
+  <p class="sectsub">강종·온도·냉각 방법으로 경도를 추정하는 수업용 모형입니다. 유지시간을 바꾸면 선도에서 온도가 일정한 구간의 길이가 달라집니다.</p>
   <div class="simgrid">
-    <div class="card simctl">
+    <fieldset class="card simctl" id="simControls" aria-label="실험 조건">
       <label>① 강종 선택</label>
       <div class="seg" id="segSteel"></div>
-      <label>② 가열 온도 <span class="tempread" id="tRead">840 ℃</span></label>
-      <input type="range" id="tRange" min="600" max="1000" step="10" value="840">
-      <label>③ 유지시간 <span class="tempread" id="hRead">30 분</span></label>
+      <label for="tRange">② 가열 온도 <span class="tempread" id="tRead">840 ℃</span></label>
+      <input type="range" id="tRange" min="600" max="1300" step="10" value="840">
+      <label for="hRange">③ 유지시간 <span class="tempread" id="hRead">30 분</span></label>
       <input type="range" id="hRange" min="10" max="90" step="5" value="30">
       <label>④ 냉각 방법</label>
       <div class="seg" id="segCool"></div>
       <button class="btn" id="runSim" style="width:100%;margin-top:18px">🔥 열처리 실행</button>
-    </div>
+    </fieldset>
     <div class="card">
       <div class="furnace" id="furnace">
         <div class="piece" id="piece"><span class="hole a"></span><span class="hole b"></span></div>
@@ -744,8 +745,15 @@ function refreshSegs(){
   $('segSteel').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===sim.steel));
   $('segCool').querySelectorAll('button').forEach(b=>{const on=b.dataset.k===sim.cool;b.classList.toggle('on',on);b.classList.toggle('cool',on);});
 }
-function autoTemp(){const a=STEELS[sim.steel].austen;sim.temp=a+10;$('tRange').value=Math.min(1000,Math.max(600,sim.temp));$('tRead').textContent=$('tRange').value+' ℃';}
-$('tRange').oninput=e=>{sim.temp=+e.target.value;$('tRead').textContent=sim.temp+' ℃';};
+function readTemperature(){
+  sim.temp=Number($('tRange').value);
+  $('tRead').textContent=sim.temp+' ℃';
+}
+function autoTemp(){
+  $('tRange').value=STEELS[sim.steel].austen+10;
+  readTemperature();
+}
+$('tRange').oninput=readTemperature;
 $('hRange').oninput=e=>{sim.hold=+e.target.value;$('hRead').textContent=sim.hold+' 분';};
 buildSim();
 
@@ -782,9 +790,10 @@ function microOf(hrc){
   return{n:'펄라이트',c:'#3aa0ff',d:'서냉·연질조직'};
 }
 $('runSim').onclick=runSim;
-let simBusy=false;
 function runSim(){
-  if(simBusy)return;simBusy=true;
+  const controls=$('simControls');
+  if(controls.disabled)return;
+  controls.disabled=true;
   const piece=$('piece'),gauge=$('gaugeT');
   // heat up animation
   let t=Math.max(20,sim.temp-700),target=sim.temp;
@@ -823,13 +832,14 @@ function runSim(){
       else verdict='<span style="color:var(--hot2)">유냉으로 850℃ 부근 가열이 적절합니다.</span>';
     }else verdict=`<span style="color:var(--sub)">${st.label} 표준 담금질조직입니다.</span>`;
     $('simResult').innerHTML=`
+      <div>이번 실험 · ${st.label} · ${target} ℃ · 유지 ${sim.hold}분 · ${COOLS[sim.cool].n}</div>
       <div class="hrcbig">예상 경도 <span style="color:var(--hot2);font-size:1.4rem">HRC ${r.hrc}</span></div>
       <div class="microtag" style="background:${m.c}22;color:${m.c};border:1px solid ${m.c}">조직: ${m.n}</div>
       <div style="color:var(--sub);font-size:.85rem;margin:8px 0">${m.d}</div>
       <div style="margin-top:6px">${verdict}</div>`;
     drawDiagram(target,sim.hold,sim.cool);
     addPts(2);toast('실험 완료 +2 ⭐');
-    simBusy=false;
+    controls.disabled=false;
   }
 }
 function sparks(n){
@@ -845,17 +855,17 @@ function drawDiagram(temp,hold,cool){
   x.clearRect(0,0,W,H);
   const padL=70,padB=44,padT=30,padR=16;
   const x0=padL,x1=W-padR,y0=H-padB,y1=padT;
-  const maxT=1100;
+  const maxT=Math.ceil(Number($('tRange').max)/200)*200;
   const ty=t=>y0-(t/maxT)*(y0-y1);
   // axes
   x.strokeStyle='#5f667a';x.lineWidth=2;x.beginPath();x.moveTo(x0,y1);x.lineTo(x0,y0);x.lineTo(x1,y0);x.stroke();
   x.fillStyle='#5f667a';x.font='bold 20px sans-serif';
-  [200,400,600,800,1000].forEach(t=>{const yy=ty(t);x.fillText(t,6,yy+7);x.strokeStyle='#e8ebf2';x.beginPath();x.moveTo(x0,yy);x.lineTo(x1,yy);x.stroke();});
+  for(let t=200;t<maxT;t+=200){const yy=ty(t);x.fillText(t,6,yy+7);x.strokeStyle='#e8ebf2';x.beginPath();x.moveTo(x0,yy);x.lineTo(x1,yy);x.stroke();}
   x.fillText('℃',6,y1-6);x.fillText('시간 →',x1-74,y0+34);
-  // curve: heat (0-40%), hold (40-60%), cool (60-100%)
-  const ax=x0+((x1-x0)*0.05), bx=x0+((x1-x0)*0.40), cx=x0+((x1-x0)*0.60), dx=x1-4;
+  const span=x1-x0, ax=x0+span*0.05, bx=x0+span*0.30;
+  const cx=bx+span*0.40*(hold/Number($('hRange').max));
   const rate=COOLS[cool].rate;
-  const coolEndX=cx+(dx-cx)*(0.35+0.65*(1-rate)); // faster cool -> shorter horizontal
+  const coolEndX=cx+span*0.26*(0.35+0.65*(1-rate)); // same cooling method → same slope at a given temperature
   x.strokeStyle='#ff6a2b';x.lineWidth=5;x.lineJoin='round';x.beginPath();
   x.moveTo(ax,y0);
   x.lineTo(bx,ty(temp));      // heat up
