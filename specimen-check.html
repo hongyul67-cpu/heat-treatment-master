@@ -1,0 +1,94 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>모형의 예상과 시편 측정 구분하기 · 열처리</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model caption{text-align:left;font-weight:700;padding:.2rem 0}.model svg{display:block;width:100%;max-width:190px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.face{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.face p{flex:1 1 260px}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:11mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:14pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:8.6pt;line-height:1.25;margin:1mm 0;padding:1.2mm 2.5mm}.model svg{width:38mm}.model table{font-size:8.3pt}.model td,.model th{padding:.3mm 1.2mm}.tables{grid-template-columns:1fr 1fr;gap:2.5mm}.task-row{margin:1.2mm 0}.task-row p{font-size:9.4pt;margin:0;line-height:1.3}.task-row b{font-size:10.4pt}.write{height:6.4mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">금속 열처리 홈</a><p>열처리 · 집중 수업 6~7차시 · 학기 편성 12~17주</p><h1>모형의 예상과 시편 측정 구분하기</h1><p>열처리로 시뮬레이터(모형)가 계산한 <b>예상 경도</b>와 경도 시험기로 잰 <b>시편 측정값</b>은 출처가 다릅니다. 시편의 열처리 이력을 모형 조건과 맞춰 보고, 측정 위치와 단위를 밝혀 두 값을 나란히 적은 뒤, 다른 곳의 원인을 원기록에서 찾아 보고하세요.</p><p class="screen">기존 과목 홈의 「열처리로 시뮬레이터」와 「배우기」의 실기 조건(SM45C 담금질 HRC 48 이상) 카드를 함께 쓰세요. 이 수업의 시편 기록은 비교를 위한 수업용 가상 값입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>12주 · 1차시</small><h3>예상값과 측정값은 출처가 다르다</h3><p>시뮬레이터의 「예상 경도 HRC 56」은 강종·온도·유지·냉각을 넣어 <b>계산한 값(모형 예상)</b>입니다. 시편에 경도 시험기를 눌러 읽은 값은 <b>실제로 관찰한 값(시편 측정)</b>입니다. 기록할 때는 값마다 출처를 붙여 섞이지 않게 합니다.</p><p>시범: 시편 A-1의 이력표(SM45C · 840 °C · 30분 · 수냉)를 시뮬레이터에 그대로 넣어 실행하면 예상 경도 HRC 56이 나옵니다. 재료·온도·유지·냉각 네 칸이 모두 같으므로 A-1은 이 모형 실행과 <b>대응한다</b>고 체크합니다.</p><p><b>이력표의 한 칸이 비어 있으면 그 시편을 모형과 대응한다고 할 수 있을까요?</b></p></article>
+<article class="slide" hidden><small>13주 · 1차시</small><h3>측정 기록은 위치와 단위를 함께 읽는다</h3><p>로크웰 경도는 척도마다 값의 크기가 다르므로 숫자 앞에 HRC(로크웰 C 스케일)처럼 척도를 붙여 읽습니다. 측정 기록표의 ①·②·③은 시편 끝면에서 누른 위치(가장자리·중간·중심)입니다. 실기에서도 경도는 위치를 바꿔 3회 잽니다.</p><p>기록표는 「시편 번호 · 위치 · 척도와 값 · 출처」 순서로 옮깁니다. 예: 연습용 시편 B-2라면 「B-2 ① 가장자리 HRC 50 (시편 측정)」. 모형 예상은 위치 구분 없이 한 값이므로 「B-2 유냉 HRC 45 (모형 예상)」으로 따로 적습니다.</p><p><b>숫자 55만 적어 두면 한 달 뒤에 무엇을 알 수 없게 될까요?</b></p></article>
+<article class="slide" hidden><small>14주 · 1차시</small><h3>같은 시편, 다른 위치</h3><p>담금질한 둥근 시편은 바깥이 냉각액에 먼저 닿아 빨리 식고, 속은 늦게 식습니다. 그래서 같은 시편이라도 가장자리보다 중심의 경도가 낮게 나올 수 있습니다. 이처럼 부품의 크기(질량)에 따라 담금질 효과가 달라지는 것을 <b>질량 효과</b>라고 합니다. 냉각이 느린 유냉에서 더 크게 나타납니다.</p><p>세 위치의 값 차이(가장 큰 값 − 가장 작은 값)를 구하고, 차이가 큰 시편은 어느 위치 사이에서 값이 크게 바뀌는지 찾아 그 사이에 추가 관찰점을 정합니다.</p><p><b>평균 하나만 적으면 어떤 정보가 사라질까요?</b></p></article>
+<article class="slide" hidden><small>15주 · 1차시</small><h3>예상과 측정이 다를 때 확인할 순서</h3><p>예상과 측정이 크게 다르면 모형을 탓하기 전에 확인 순서를 정합니다. ① 이력표에 빈칸이나 고친 흔적이 있는가(기록 누락) → ② 노 기록지·작업 일지 같은 원기록의 조건이 이력표와 같은가(조건 차이) → ③ 원기록 조건으로 모형을 다시 실행하면 측정과 가까워지는가.</p><p>원기록에서 찾은 조건으로 다시 실행했을 때 측정값과 가까워지면, 불일치의 원인은 모형이 아니라 <b>기록된 조건과 실제 조건의 차이</b>였다고 판단합니다.</p><p><b>원기록을 보기 전에 「모형이 틀렸다」고 결론 내리면 어떤 문제가 생길까요?</b></p></article>
+<article class="slide" hidden><small>16주 · 2차시</small><h3>짝의 메모를 원기록과 대조해 보완하기</h3><p>짝이 쓴 예상·실제 설명 메모를 읽고 문장마다 네 가지가 있는지 표시합니다: <b>시편 번호 · 측정 위치 · 척도와 값 · 출처(모형 예상/시편 측정)</b>. 빠진 것은 측정 기록표와 이력표에서 찾아 채웁니다.</p><p>보완은 짝의 판단을 바꾸는 것이 아니라 근거를 채우는 것입니다. 판단이 원기록과 맞지 않으면 그 까닭을 기록표의 칸을 들어 따로 적습니다.</p><p><b>「예상보다 무르다」라는 문장에는 네 가지 중 무엇이 빠졌나요?</b></p></article>
+<article class="slide" hidden><small>17주 · 2차시</small><h3>측정으로 판단하고 모형의 한계를 밝힌다</h3><p>부품이 쓸 수 있는지는 <b>시편 측정값</b>을 목표 성질(요구 경도)과 비교해 판단합니다. 모형 예상은 조건을 고를 때 참고한 값입니다. 보고서는 ① 목표 성질 → ② 측정 근거(시편·위치·값) → ③ 판단 → ④ 모형에 남는 한계 순서로 씁니다.</p><p>우리 시뮬레이터는 담금질까지만 계산하고 뜨임은 다루지 않으며, 위치 구분 없이 한 값만 내놓습니다. 이런 한계 때문에 모형만으로 판정할 수 없는 시편을 찾아 보고서에 밝힙니다.</p><p><b>모형 예상과 측정이 맞았던 시편도 측정 근거를 따로 적어야 할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>학습지 시편과 다른 연습용 시편 B로 한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다.</p><div class="practice-grid"><div class="quick" data-correct="1" data-explanation="재료가 다르면 같은 온도·냉각이라도 계산이 달라집니다. 네 칸 가운데 하나라도 다르면 대응하지 않습니다."><small>12주 · 이력 대조</small><p><b>시편 B-1 이력표는 SCM440 · 850 °C · 30분 · 유냉인데 시뮬레이터는 SM45C로 실행했다. B-1은 이 실행과 대응하는가?</b></p><button type="button">대응한다</button><button type="button">대응하지 않는다</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="시뮬레이터 화면의 값은 계산한 값이므로 모형 예상 칸에 적습니다. 시편 측정 칸에는 시험기로 읽은 값만 적습니다."><small>13주 · 출처 구분</small><p><b>시뮬레이터 화면의 「예상 경도 HRC 45」는 기록표의 어느 칸에 적는가?</b></p><button type="button">모형 예상 칸</button><button type="button">시편 측정 칸</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="값이 크게 바뀌는 곳은 HRC 49인 위치와 HRC 41인 위치 사이입니다. 그 사이를 더 촘촘히 재야 어디서 경도가 떨어지는지 알 수 있습니다."><small>14주 · 위치 비교</small><p><b>시편 B-2의 가장자리·중간·중심이 HRC 50·49·41이다. 추가 관찰점으로 알맞은 곳은?</b></p><button type="button">가장자리 바깥쪽</button><button type="button">중간과 중심 사이</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="빈칸은 기록 누락 신호입니다. 경도 시험기를 의심하기 전에 그 칸의 원기록(작업 일지·노 기록지)을 먼저 확인합니다."><small>15주 · 확인 순서</small><p><b>B-3은 예상 HRC 56, 측정 HRC 30인데 이력표의 냉각 칸이 비어 있다. 먼저 확인할 것은?</b></p><button type="button">작업 일지의 냉각 방법 기록</button><button type="button">경도 시험기 교체</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="이 문장에는 시편 번호와 측정 위치, HRC라는 척도가 빠져 있습니다. 출처(시편 측정)도 밝혀야 합니다."><small>16주 · 짝 메모 보완</small><p><b>짝 메모 「47이라서 기준보다 조금 낮다」에서 보완할 것으로 가장 알맞은 것은?</b></p><button type="button">값을 반올림해 50으로 고친다</button><button type="button">시편 번호·측정 위치·척도(HRC)·출처를 붙인다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="사용 가능 판단은 측정값으로 합니다. 모형은 조건을 고를 때 참고한 계산값이고, 위치 차이나 뜨임처럼 계산하지 않는 부분이 있습니다."><small>17주 · 판단 근거</small><p><b>모형 예상과 측정이 비슷했던 시편 B-4. 요구 경도 판정의 근거로 알맞은 것은?</b></p><button type="button">모형 예상 경도만 쓴다</button><button type="button">위치별 시편 측정값을 쓴다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>모형 예상과 시편 측정 대조 학습지</h2><p class="paper">열처리 6~7차시 · 12~17주　반 ______　번호 ______　이름 ____________</p><div class="model"><div class="tables"><table><caption>시편 이력표(교사 기록 · 재료 모두 SM45C)</caption><thead><tr><th>시편</th><th>가열</th><th>유지</th><th>냉각</th><th>뜨임</th></tr></thead><tbody><tr><td>A-1</td><td>840 °C</td><td>30분</td><td>수냉</td><td>없음</td></tr><tr><td>A-2</td><td>840 °C</td><td>30분</td><td>유냉</td><td>없음</td></tr><tr><td>A-3</td><td>840 °C</td><td>30분</td><td>수냉</td><td>600 °C 60분 후 공랭</td></tr><tr><td>A-4</td><td>(빈칸)</td><td>30분</td><td>수냉</td><td>없음</td></tr></tbody></table>
+<table><caption>경도 측정 기록(로크웰 C, 단위 HRC · 끝면 위치)</caption><thead><tr><th>시편</th><th>① 가장자리</th><th>② 중간</th><th>③ 중심</th></tr></thead><tbody><tr><td>A-1</td><td>55</td><td>54</td><td>53</td></tr><tr><td>A-2</td><td>46</td><td>43</td><td>36</td></tr><tr><td>A-3</td><td>26</td><td>25</td><td>24</td></tr><tr><td>A-4</td><td>24</td><td>23</td><td>22</td></tr></tbody></table></div>
+<div class="face"><svg viewBox="0 0 124 134" role="img" aria-labelledby="ftitle fdesc"><title id="ftitle">시편 끝면의 측정 위치</title><desc id="fdesc">지름 25 mm인 둥근 시편의 끝면. ① 가장자리 가까이, ② 가장자리와 중심의 중간, ③ 중심에 측정 자리가 있다.</desc><circle cx="62" cy="60" r="50" fill="#f4f7f7" stroke="#1d4350" stroke-width="2"/><g fill="#1d4350"><circle cx="104" cy="60" r="3.4"/><circle cx="83" cy="60" r="3.4"/><circle cx="62" cy="60" r="3.4"/></g><path d="M62 60H104" stroke="#1d4350" stroke-width="0.8" stroke-dasharray="3 2"/><g fill="#153546" font-size="11" text-anchor="middle"><text x="104" y="50">①</text><text x="83" y="50">②</text><text x="62" y="50">③</text><text x="62" y="128">Ø25 시편 끝면</text></g></svg>
+<p><b>노 기록지(원기록)</b>　12월 3일 · 노 1 설정 840 °C · 장입 A-1, A-2, A-3　/　노 2 설정 760 °C · 장입 A-4<br><b>시뮬레이터(모형) 예상</b>　SM45C · 840 °C · 30분 기준: 수냉 HRC 56 · 유냉 HRC 45 · 공랭 HRC 32 · 노냉 HRC 24 (뜨임은 계산하지 않음, 위치 구분 없음)<br><b>짝 메모</b>　「A-2는 36이라 예상보다 무르다. A-3은 모형과 달라서 실패다.」<br><b>목표 부품</b>　컨베이어 구동축(SM45C) — 담금질 후 HRC 48 이상이 요구된다.</p></div></div>
+<div class="task-row"><b>12주 · 시편 이력 대조표</b><p>A-1~A-4의 이력을 모형 조건(재료·온도·유지·냉각·뜨임)과 맞춰 보고, 시편마다 대응함/대응하지 않음/확인 필요를 칸을 들어 체크하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>13주 · 시편별 측정 기록</b><p>A-1·A-2의 측정값을 시편 번호·위치·척도와 함께 옮기고, 같은 조건의 모형 예상값을 출처를 밝혀 따로 적으세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>14주 · 측정 위치별 차이 메모</b><p>네 시편의 위치별 값 차이를 구하고, 차이가 가장 큰 시편에서 추가 관찰점을 어디에 둘지와 그 까닭을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>15주 · 불일치 원인 확인표</b><p>예상과 측정이 가장 크게 다른 시편을 고르고, 기록 누락과 조건 차이 중 무엇을 어느 원기록에서 확인할지, 다시 실행할 모형 조건을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>16주 · 짝 검토와 보완 기록</b><p>짝 메모의 두 문장에서 빠진 시편 번호·위치·척도·출처를 원기록과 대조해 채우고, 원기록과 맞지 않는 판단을 고쳐 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>17주 · 예상값과 측정값 대조 기록</b><p>목표 부품에 쓸 조건을 측정 근거(시편·위치·값)로 판단하고, 모형만으로 판단할 수 없었던 시편과 모형의 한계를 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 모형 예상과 시편 측정 대조</h2><a href="#worksheet">이력표·측정 기록·원기록 다시 보기</a><form id="answer" data-tool="specimencheck" data-task="열처리 6~7차시 · 모형의 예상과 시편 측정 구분하기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>12주 · 시편 이력 대조표<textarea name="part1" placeholder="A-1~A-4를 모형 조건과 맞춰 대응함/대응하지 않음/확인 필요로 체크하고 근거가 된 칸을 쓰세요." maxlength="700" required></textarea></label>
+<label>13주 · 시편별 측정 기록<textarea name="part2" placeholder="A-1·A-2의 측정값(번호·위치·척도)과 모형 예상값을 출처를 밝혀 구분해 쓰세요." maxlength="700" required></textarea></label>
+<label>14주 · 측정 위치별 차이 메모<textarea name="part3" placeholder="시편별 위치 차이와, 차이가 가장 큰 시편의 추가 관찰점과 까닭을 쓰세요." maxlength="700" required></textarea></label>
+<label>15주 · 불일치 원인 확인표<textarea name="part4" placeholder="예상과 측정이 가장 크게 다른 시편, 확인할 원기록과 항목, 다시 실행할 모형 조건과 결과를 쓰세요." maxlength="700" required></textarea></label>
+<label>16주 · 짝 검토와 보완 기록<textarea name="part5" placeholder="짝 메모 두 문장을 원기록과 대조해 빠진 것을 채우고, 맞지 않는 판단을 고쳐 쓰세요." maxlength="700" required></textarea></label>
+<label>17주 · 예상값과 측정값 대조 기록<textarea name="part6" placeholder="목표 부품에 쓸 조건을 측정 근거로 판단하고, 모형만으로 판단할 수 없었던 시편과 모형의 한계를 쓰세요." maxlength="900" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 금속 열처리 홈(배우기·시뮬레이터)</a> <a href="index.html?assignment=compare">← 3~5차시 · 조건 비교 파일 과제</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
