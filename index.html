@@ -159,6 +159,7 @@ input[type=range]{width:100%;accent-color:var(--hot);height:26px}
 .field{margin:12px 0}
 .field label{display:block;font-weight:800;font-size:.85rem;margin-bottom:6px;color:var(--sub)}
 .field input,.field select{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);font-size:1rem;font-family:inherit}
+.comparison{margin:16px 0}.comparison textarea{width:100%;padding:10px;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:8px;resize:vertical}.comparison .row .field{flex:1 1 110px}.comparison h3{margin:0 0 8px}.comparison ol{padding-left:24px}.comparison li{margin:8px 0}.comparison img{display:block;width:100%;max-width:360px;border:1px solid var(--line);margin-top:5px}
 .numgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .numgrid button{background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:9px 0;font-weight:800;font-size:.9rem;color:var(--sub)}
 .numgrid button.on{background:var(--hot);color:#fbf7f3;border-color:var(--hot)}
@@ -271,7 +272,14 @@ footer{text-align:center;color:var(--dim);font-size:.78rem;padding:24px 0 10px}
   <button class="back" onclick="go('home')">🏠 처음으로</button>
   <div class="secttl">🔥 열처리로 시뮬레이터</div>
   <p class="sectsub">강종·온도·냉각 방법으로 경도를 추정하는 수업용 모형입니다. 유지시간을 바꾸면 선도에서 온도가 일정한 구간의 길이가 달라집니다.</p>
-  <p><a class="back" href="experiment-sheet.html" target="_blank" rel="noopener">조건 비교 기록지 열기 · 새 창</a></p>
+  <p><a class="back" id="compareLink" href="index.html?assignment=compare">조건 비교 파일 과제</a> <a class="back" href="experiment-sheet.html" target="_blank" rel="noopener">조건 비교 기록지 열기 · 새 창</a></p>
+  <section id="compareStart" class="card comparison" hidden>
+    <h2>열처리 조건 비교 파일 과제</h2>
+    <p>바꿀 조건 하나를 고르고 예상한 뒤 첫 실험을 실행하세요. 같은 강종에서 그 조건만 바꿔 두 번째 결과와 비교합니다.</p>
+    <div class="field"><label for="compareFactor">바꿀 조건</label><select id="compareFactor"><option value="temp">가열 온도</option><option value="hold">유지시간</option><option value="cool">냉각 방법</option></select></div>
+    <div class="field"><label for="comparePrediction">예상과 이유 · 경도나 선도가 어떻게 달라질까요?</label><textarea id="comparePrediction" rows="2" maxlength="600" required></textarea></div>
+    <p id="compareStatus" role="status"></p>
+  </section>
   <div class="simgrid">
     <fieldset class="card simctl" id="simControls" aria-label="실험 조건">
       <label>① 강종 선택</label>
@@ -295,6 +303,20 @@ footer{text-align:center;color:var(--dim);font-size:.78rem;padding:24px 0 10px}
       <canvas class="diagram" id="diagram" width="600" height="360"></canvas>
     </div>
   </div>
+  <section class="card comparison" id="compareRecord" hidden>
+    <h3>내 모형 실험 기록</h3><ol id="compareRuns"></ol>
+    <form id="compareFinish" hidden>
+      <div class="field"><label for="compareChart">선도 관찰 · 두 선도의 어느 구간에서 어떤 차이를 보았나요?</label><textarea id="compareChart" rows="2" required maxlength="600"></textarea></div>
+      <div class="field"><label for="compareReason">판단 근거 · 두 실행의 값을 들어 처음 예상과 비교하세요.</label><textarea id="compareReason" rows="3" required maxlength="600"></textarea></div>
+      <div class="row">
+        <div class="field"><label for="compareClass">반</label><input id="compareClass" required maxlength="30"></div>
+        <div class="field"><label for="compareNum">번호</label><input id="compareNum" required maxlength="12" inputmode="numeric"></div>
+        <div class="field"><label for="compareName">이름</label><input id="compareName" required maxlength="30"></div>
+      </div>
+      <button class="btn" type="submit">답안 파일 내려받기</button><p id="compareFileStatus" role="status"></p>
+    </form>
+    <a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html">교사용 파일 채점</a>
+  </section>
 </section>
 
 <!-- ============ VIDEO ============ -->
@@ -736,6 +758,79 @@ const STEELS={
 };
 const COOLS={water:{n:'수냉',rate:1.0,c:'#3aa0ff'},oil:{n:'유냉',rate:0.7,c:'#3aa0ff'},air:{n:'공냉',rate:0.35,c:'#9fb0c3'},furnace:{n:'노냉',rate:0.12,c:'#ff8a3d'}};
 const sim={steel:'SM45C',temp:840,hold:30,cool:'water'};
+const compareMode=new URLSearchParams(location.search).get('assignment')==='compare';
+const comparisonRuns=[];
+let lastComparison=null;
+if(compareMode){
+  go('sim');
+  $('compareStart').hidden=false;
+  $('compareLink').hidden=true;
+}
+function readyForComparison(){
+  if(!compareMode)return true;
+  if(!$('comparePrediction').value.trim()){
+    $('compareStatus').textContent='첫 실행 전에 예상과 이유를 적으세요.';
+    $('comparePrediction').focus();return false;
+  }
+  if(comparisonRuns.length){
+    const factor=$('compareFactor').value;
+    if(comparisonRuns.length===2)return false;
+    if(comparisonRuns[0][factor]===sim[factor]){
+      $('compareStatus').textContent='둘째 실행에서는 선택한 조건을 첫 실행과 다른 값으로 바꾸세요.';
+      $('compareStatus').scrollIntoView({block:'center'});return false;
+    }
+  }
+  $('comparePrediction').readOnly=true;
+  $('compareFactor').disabled=true;
+  $('compareStatus').textContent='실험 진행 중…';
+  return true;
+}
+function recordComparison(hrc,micro){
+  const run={...sim,hrc,micro};
+  run.summary=run.steel+' · '+run.temp+' ℃ · 유지 '+run.hold+'분 · '+COOLS[run.cool].n+' · 모형 예상 경도 HRC '+hrc+' · 조직 '+micro;
+  comparisonRuns.push(run);
+  const item=document.createElement('li');
+  item.textContent=run.summary;
+  const chart=document.createElement('img');
+  chart.src=$('diagram').toDataURL();chart.alt=comparisonRuns.length+'번째 실행의 온도·시간 선도';
+  item.append(chart);$('compareRuns').append(item);
+  $('compareRecord').hidden=false;
+  if(comparisonRuns.length===1){
+    const factor=$('compareFactor').value;
+    $('segSteel').querySelectorAll('button').forEach(b=>b.disabled=true);
+    $('tRange').disabled=factor!=='temp';
+    $('hRange').disabled=factor!=='hold';
+    $('segCool').querySelectorAll('button').forEach(b=>b.disabled=factor!=='cool');
+    $('compareStatus').textContent='첫 실행을 기록했습니다. '+$('compareFactor').selectedOptions[0].text+' 조건만 바꿔 다시 실행하세요.';
+  }else{
+    $('runSim').disabled=true;$('simControls').disabled=true;
+    $('compareStatus').textContent='두 실행을 기록했습니다. 선도를 비교하고 아래에서 답안을 작성하세요.';
+    $('compareFinish').hidden=false;
+    $('compareRecord').scrollIntoView({block:'start'});
+  }
+}
+$('compareFinish').onsubmit=e=>{
+  e.preventDefault();
+  if(comparisonRuns.length!==2)return;
+  const inputs=e.currentTarget.querySelectorAll('input,textarea');
+  for(const input of inputs){
+    if(!input.value.trim()){input.value='';input.reportValidity();return;}
+  }
+  const value=id=>$(id).value.trim();
+  const payload={type:'practice-answer-v1',tool:'heat',cls:value('compareClass'),num:value('compareNum'),name:value('compareName'),
+    task:'열처리 모형 · 한 조건을 바꾼 두 실험 비교',answers:[
+      '바꾼 조건 · '+$('compareFactor').selectedOptions[0].text,
+      '첫 실행 전 예상과 이유 · '+value('comparePrediction'),
+      ...comparisonRuns.map((r,i)=>(i+1)+'차 실행 · '+r.summary),
+      '선도 관찰 · '+value('compareChart'),'예상과 비교한 근거 · '+value('compareReason')]};
+  const content=JSON.stringify(payload);
+  if(lastComparison?.content!==content)lastComparison={content,id:crypto.randomUUID()};
+  payload.id=lastComparison.id;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download=('열처리조건비교_'+payload.cls+'_'+payload.num+'_'+payload.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('compareFileStatus').textContent='내려받은 답안 파일을 선생님이 안내한 곳에 전달하세요.';
+};
 function buildSim(){
   $('segSteel').innerHTML=Object.keys(STEELS).map(k=>`<button data-k="${k}" class="${k===sim.steel?'on':''}">${k}</button>`).join('');
   $('segSteel').querySelectorAll('button').forEach(b=>b.onclick=()=>{sim.steel=b.dataset.k;refreshSegs();autoTemp();});
@@ -793,7 +888,7 @@ function microOf(hrc){
 $('runSim').onclick=runSim;
 function runSim(){
   const controls=$('simControls');
-  if(controls.disabled)return;
+  if(controls.disabled || !readyForComparison())return;
   controls.disabled=true;
   const piece=$('piece'),gauge=$('gaugeT');
   // heat up animation
@@ -841,6 +936,7 @@ function runSim(){
     drawDiagram(target,sim.hold,sim.cool);
     addPts(2);toast('실험 완료 +2 ⭐');
     controls.disabled=false;
+    if(compareMode)recordComparison(r.hrc,m.n);
   }
 }
 function sparks(n){
