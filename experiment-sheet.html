@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>열처리 조건 비교 기록지</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8eceb;color:#172624;font:16px/1.5 system-ui,"맑은 고딕",sans-serif}
+main,nav{max-width:790px;margin:14px auto;background:white;padding:20px 26px}nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+button{background:#134e43;color:white;border:0;border-radius:5px;padding:9px 16px;font:inherit;cursor:pointer}
+h1{font-size:1.65rem;margin:0}h2{font-size:1.12rem;margin:18px 0 4px}p{margin:5px 0}.name{text-align:right}
+table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #4d625d;padding:5px}th{background:#edf4f2}th:first-child{width:38%}td{height:32px}
+.lines{height:52px;background:repeating-linear-gradient(transparent,transparent 25px,#c7cdca 25px,#c7cdca 26px);border-bottom:1px solid #9ba7a3}
+@media(max-width:520px){main,nav{padding:12px;margin:6px}h1{font-size:1.4rem}}
+@page{size:A4 portrait;margin:15mm}
+@media print{body,th{background:white}body{font-size:11pt}nav{display:none}main{margin:0;padding:0;max-width:none}.lines{height:15mm;border-bottom:1px solid #888}td{height:9mm}h2{margin-top:5mm}}
+</style>
+</head>
+<body>
+<nav aria-label="학습지 도구"><span>열처리로 시뮬레이터</span><button onclick="window.print()">기록지 인쇄</button></nav>
+<main>
+<h1>열처리 조건을 하나만 바꾸면?</h1>
+<p class="name">반 ______　번호 ______　이름 ______________</p>
+<p>같은 강종으로 모형을 두 번 실행하세요. 두 번째 실행에서는 가열 온도·유지시간·냉각 방법 중 하나만 바꿉니다.</p>
+<h2>1. 무엇이 달라질지 예상하기</h2>
+<p>바꿀 조건 ____________________　그대로 둘 조건 _____________________________</p>
+<p>예상 경도나 선도의 어느 부분이 어떻게 달라질까요?</p><div class="lines"></div>
+<h2>2. 두 번의 설정과 화면 결과 기록하기</h2>
+<p>실행이 끝나면 화면의 값과 조직 이름을 적으세요. 선도에서는 수평 구간의 길이나 냉각 구간의 기울기처럼 눈으로 비교할 특징을 한 가지 정하세요.</p>
+<table><thead><tr><th scope="col">기록할 항목</th><th scope="col">첫 실행</th><th scope="col">둘째 실행</th></tr></thead><tbody>
+<tr><th scope="row">강종</th><td></td><td></td></tr>
+<tr><th scope="row">가열 온도 (℃)</th><td></td><td></td></tr>
+<tr><th scope="row">유지시간 (분)</th><td></td><td></td></tr>
+<tr><th scope="row">냉각 방법</th><td></td><td></td></tr>
+<tr><th scope="row">모형의 예상 경도 (HRC)</th><td></td><td></td></tr>
+<tr><th scope="row">모형에 표시된 조직</th><td></td><td></td></tr>
+<tr><th scope="row">선도에서 관찰한 특징</th><td></td><td></td></tr>
+</tbody></table>
+<h2>3. 두 결과를 근거로 설명하기</h2>
+<p>어떤 조건을 바꾸자 무엇이 달라졌나요? 선도와 예상 경도를 각각 비교하고 처음 예측과 대조하세요.</p><div class="lines"></div>
+<p>실제 실습에서 별도로 측정한 경우에만 작성　시편 __________　실측 경도 ______ HRC</p>
+</main>
+</body></html>
