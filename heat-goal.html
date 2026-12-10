@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>목표 성질에 맞는 열처리 과정 읽기 · 열처리</title><style>:root{--ink:#18303c;--blue:#194d64;--pale:#eaf3f4}*{box-sizing:border-box}body{margin:0;background:#f2f5f5;color:var(--ink);font:16px/1.55 system-ui,"맑은 고딕",sans-serif}main{max-width:870px;margin:auto;padding:1rem}header,section{background:white;margin:.8rem 0;padding:clamp(1rem,4vw,2rem);border:1px solid #c3cfd1;border-radius:10px}header{border-top:5px solid var(--blue)}h1,h2,h3{line-height:1.32;margin:.55rem 0}a{color:var(--blue);font-weight:650}button,nav a{color:var(--blue);font:inherit;font-weight:650;background:white;border:1px solid #9cafb5;border-radius:5px;cursor:pointer;padding:.35rem .75rem}button:disabled{opacity:.45;cursor:default}nav,.controls,.identity{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.slide{margin:.65rem 0;padding:.75rem 1rem;background:var(--pale);border-left:4px solid var(--blue)}.slide p,.task-row p{margin:.35rem 0}button.primary{color:white;background:var(--blue)}label{display:block;font-weight:650;margin:.7rem 0}.identity label{flex:1 1 75px}input,textarea{width:100%;display:block;font:inherit;padding:.4rem;border:1px solid #74878d;border-radius:4px}textarea{min-height:4.3rem}.write{height:1.9rem;border-bottom:1px solid #92a1a4}.task-row{margin:1rem 0}.paper{display:none}[hidden]{display:none!important}.model{margin:.6rem 0;padding:.45rem .65rem;border:1px solid #b5c5c9}.model p{margin:.25rem 0}.model table{width:100%;border-collapse:collapse;font-size:.95em}.model td,.model th{text-align:left;border:1px solid #a7b4b8;padding:.25rem}.model svg{display:block;margin:auto;width:100%;max-width:600px;height:auto}.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.6rem}.module-nav{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0}
+@page{size:A4 portrait;margin:12mm}@media print{body,main,#worksheet{background:white;color:black;padding:0;margin:0;border:none;max-width:none}main>*:not(#worksheet),#worksheet button,.screen{display:none!important}.paper{display:block}h2{font-size:15pt;margin:0 0 1mm}.model,.task-row{break-inside:avoid}.model{font-size:9pt;line-height:1.3;margin:1.5mm 0;padding:1.5mm 3mm}.model svg{width:118mm}.model table{font-size:8.5pt}.model td,.model th{padding:.5mm 1.5mm}.tables{grid-template-columns:1fr 1fr;gap:3mm}.task-row{margin:1.6mm 0}.task-row p{font-size:10pt;margin:0}.task-row b{font-size:11pt}.write{height:6.2mm}p.paper{font-size:10pt;margin:1mm 0}}
+.quick{border-top:1px solid #c4cfd3;padding:.8rem 0}.quick p{margin:.3rem 0}.quick button{margin:.25rem .4rem .25rem 0}.quick [role=status]{color:#234e61;font-weight:650}.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:.2rem 1.4rem}</style></head>
+<body><main><header><a href="index.html">금속 열처리 홈</a><p>열처리 · 집중 수업 1~2차시 · 학기 편성 1~5주</p><h1>목표 성질에 맞는 열처리 과정 읽기</h1><p>가상 부품이 표면과 속에 어떤 성질을 요구하는지 먼저 찾고, 열처리 선도에서 가열·유지·냉각 구간을 읽어 그 성질을 만드는 과정을 고르세요.</p><p class="screen">기존 과목 홈의 「배우기」 4대 열처리 카드와 「열처리로 시뮬레이터」를 함께 쓰세요. 이 수업의 값은 비교를 위한 수업용 가상 값입니다.</p><nav aria-label="수업 자료"><a href="#slides">설명 슬라이드</a><a href="#practice">주차별 연습</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제</a></nav></header>
+<section id="slides"><h2>설명 슬라이드</h2><article class="slide"><small>1주 · 1차시</small><h3>부품이 쓰이는 장면에서 요구 성질 찾기</h3><p>같은 강이라도 쓰이는 장면에 따라 표면과 속에 필요한 성질이 다릅니다. 마찰로 닳는 곳은 단단함(경도), 충격을 받는 곳은 부러지지 않는 질김(인성), 깎아 만들 소재는 무름(가공성)이 우선입니다.</p><p>시범: 컨베이어 구동 핀 ㉠은 롤러와 계속 비벼지므로 표면은 단단해야 하고, 갑자기 걸린 하중에 부러지면 안 되므로 속은 질겨야 합니다.</p><p><b>단단함과 질김을 모두 최대로 만들 수 없다면 무엇을 먼저 정해야 할까요?</b></p></article>
+<article class="slide" hidden><small>2주 · 1차시</small><h3>열처리 선도의 축과 세 구간</h3><p>열처리 선도의 가로축은 시간, 세로축은 온도(°C)입니다. 선이 올라가는 곳은 가열, 수평인 곳은 유지, 내려가는 곳은 냉각입니다. 점선 A₁(약 727 °C)은 강의 조직이 바뀌기 시작하는 온도입니다.</p><p>시범: (가)는 850 °C까지 가열 → 수평으로 유지 → 천천히 냉각의 세 구간입니다. 구간마다 다른 색이나 선 모양으로 표시해 봅니다.</p><p><b>유지 구간이 없으면 시편 속까지 같은 온도가 될까요?</b></p></article>
+<article class="slide" hidden><small>3주 · 1차시</small><h3>같은 가열, 다른 냉각 — 풀림과 담금질</h3><p>(가)와 (나)는 같은 온도까지 가열해 유지하지만 냉각이 다릅니다. 노 안에서 천천히 식히는 풀림은 강을 무르게 하고 내부 응력을 줄여 깎기 쉽게 합니다. 물에 넣어 급히 식히는 담금질은 강을 매우 단단하게 하지만 깨지기 쉽게 만듭니다.</p><p>선도에서는 냉각 선의 기울기로 구별합니다. 기울기가 급할수록 빨리 식힌 것입니다.</p><p><b>(가)와 (나)의 냉각 선 기울기를 바꿔 그리면 성질은 어떻게 달라질까요?</b></p></article>
+<article class="slide" hidden><small>4주 · 2차시</small><h3>뜨임으로 얻는 것과 감수하는 것</h3><p>뜨임은 담금질한 강을 A₁ 아래 온도로 다시 가열해 유지한 뒤 식히는 처리입니다. 깨지기 쉬움과 내부 응력이 줄고 인성이 커지는 대신 경도가 내려갑니다. 뜨임 온도가 높을수록 경도는 더 내려가고 인성은 더 커집니다.</p><p>학습지 성질 자료로 담금질 직후, 200 °C 뜨임, 600 °C 뜨임을 비교해 보세요. 프레스 펀치 ㉢처럼 경도가 우선이면 낮은 온도로, 질김이 우선이면 높은 온도로 뜨임합니다.</p><p><b>경도가 조금 내려가도 뜨임을 하는 까닭은 무엇일까요?</b></p></article>
+<article class="slide" hidden><small>5주 · 2차시</small><h3>새 부품에 맞는 과정을 골라 선도로 설명하기</h3><p>판단 순서: ① 사용 장면에서 우선할 성질을 정한다 → ② 그 성질을 만드는 냉각(천천히·급히)을 고른다 → ③ 급랭했다면 뜨임 여부와 온도를 정한다 → ④ 선도 위에서 가열·유지·냉각 순서로 설명한다.</p><p>시범: 절삭 전 소재 블록 ㉡은 깎기 쉬운 무름이 우선 → 천천히 냉각 → 풀림 (가). 학습지의 새 부품 ㉣은 혼자 판단합니다.</p><p><b>같은 부품이라도 사용 장면이 바뀌면 과정도 바뀌어야 할까요?</b></p></article><div class="controls"><button id="prev" type="button">이전 장</button><output id="position" aria-live="polite"></output><button id="next" type="button">다음 장</button></div></section>
+<section id="practice"><h2>주차별 연습</h2><p>한 문항씩 풀어 보세요. 한 번 고르면 풀이가 나옵니다. 같은 원리를 학습지의 부품과 선도에 적용합니다.</p><div class="practice-grid"><div class="quick" data-correct="0" data-explanation="충격에 부러지지 않는 성질은 인성(질김)입니다. 표면의 단단함은 마모에 견디기 위한 것입니다."><small>1주 · 요구 성질</small><p><b>표면은 닳지 않아야 하고 속은 충격에 부러지지 않아야 하는 핀에서, 속에 요구되는 성질은?</b></p><button type="button">인성(질김)</button><button type="button">아주 높은 경도</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="온도가 그대로인 수평 구간은 유지입니다. 내려가는 선이 냉각입니다."><small>2주 · 선도 구간</small><p><b>열처리 선도에서 선이 수평으로 이어지는 구간은?</b></p><button type="button">유지</button><button type="button">냉각</button><p role="status"></p></div>
+<div class="quick" data-correct="0" data-explanation="노 안에서 천천히 식히면 풀림입니다. 강이 무르게 되어 절삭 가공이 쉬워집니다."><small>3주 · 냉각 비교</small><p><b>850 °C로 가열·유지한 강을 노 안에서 천천히 식혔다. 결과에 가까운 것은?</b></p><button type="button">무르고 깎기 쉬워진다(풀림)</button><button type="button">매우 단단해진다(담금질)</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="뜨임은 경도를 조금 낮추는 대신 인성을 키우고 깨지기 쉬움을 줄입니다."><small>4주 · 뜨임 전후</small><p><b>담금질한 강을 A₁ 아래에서 다시 가열해 뜨임하면 얻는 점은?</b></p><button type="button">경도가 크게 오른다</button><button type="button">인성이 커지고 깨지기 쉬움이 줄어든다</button><p role="status"></p></div>
+<div class="quick" data-correct="1" data-explanation="날 끝이 닳지 않는 단단함이 우선이고 충격은 작으므로, 담금질로 단단하게 한 뒤 경도가 덜 내려가는 낮은 온도로 뜨임해 깨지기 쉬움만 줄입니다."><small>5주 · 과정 고르기</small><p><b>금속을 긁어 깎는 스크레이퍼 날 끝은 닳지 않아야 하고 충격은 거의 받지 않는다. 알맞은 과정은?</b></p><button type="button">담금질 후 600 °C로 뜨임한다</button><button type="button">담금질 후 200 °C로 뜨임한다</button><p role="status"></p></div></div></section>
+<section id="worksheet"><h2>목표 성질과 열처리 선도 학습지</h2><p class="paper">열처리 1~2차시 · 1~5주　반 ______　번호 ______　이름 ____________</p><div class="model"><svg viewBox="0 0 440 210" role="img" aria-labelledby="htitle hdesc"><title id="htitle">세 가지 열처리 선도</title><desc id="hdesc">가로축은 시간, 세로축은 온도(°C)다. A₁ 727 °C에 점선. (가)는 850 °C까지 가열해 유지한 뒤 노 안에서 천천히 식힌다. (나)는 850 °C까지 가열해 유지한 뒤 물에 넣어 급히 상온까지 식힌다. (다)는 (나)처럼 급랭한 뒤 600 °C까지 다시 가열해 유지하고 공기 중에서 식힌다.</desc>
+<g fill="none" stroke="#1d4350" stroke-width="1.2"><path d="M40 15V170H432"/><path d="M36 34.0H40M36 74.0H40M36 138.0H40"/></g>
+<path d="M40 53.7H432" fill="none" stroke="#a04a1a" stroke-width="1" stroke-dasharray="5 3"/>
+<g fill="none" stroke-width="2.4" stroke-linejoin="round"><path d="M50 166.8 L85 34.0 L110 34.0 L170 160.4" stroke="#1d4350"/><path d="M180 166.8 L215 34.0 L240 34.0 L247 166.8 L300 166.8" stroke="#1d4350"/><path d="M305 166.8 L330 34.0 L347 34.0 L353 166.8 L373 74.0 L397 74.0 L427 160.4" stroke="#1d4350"/></g>
+<g fill="#153546" font-size="10"><text x="4" y="37.0">850</text><text x="4" y="77.0">600</text><text x="4" y="141.0">200</text><text x="2" y="11">온도(°C)</text><text x="392" y="184">시간 →</text><text x="352" y="50.7" fill="#a04a1a">A₁ 727 °C</text>
+<text x="86" y="110">노 안에서</text><text x="86" y="122">천천히</text><text x="252" y="118">물에 넣어</text><text x="252" y="130">급히</text><text x="358" y="69.0">600 °C 재가열</text>
+<text x="50" y="198" font-weight="700">(가) 풀림 예</text><text x="180" y="198" font-weight="700">(나) 담금질 예</text><text x="305" y="198" font-weight="700">(다) 담금질 후 뜨임 예</text></g></svg>
+<div class="tables"><table><thead><tr><th>부품(가상, 탄소강)</th><th>쓰이는 장면</th></tr></thead><tbody><tr><td>㉠ 컨베이어 구동 핀</td><td>롤러와 계속 비벼지고, 걸림이 생기면 갑자기 충격을 받는다.</td></tr><tr><td>㉡ 절삭 전 소재 블록</td><td>선반·밀링으로 여러 번 깎아 모양을 만든다.</td></tr><tr><td>㉢ 프레스 펀치</td><td>얇은 판을 수만 번 뚫으며 날 끝이 닳으면 안 된다.</td></tr><tr><td>㉣ 크레인 훅 고정 볼트(새 부품)</td><td>무거운 짐이 흔들릴 때마다 큰 충격 하중을 받는다.</td></tr></tbody></table>
+<table><thead><tr><th>뜨임 전후(수업용 가상 값)</th><th>경도</th><th>충격값</th></tr></thead><tbody><tr><td>담금질 직후</td><td>HRC 55</td><td>10 J</td></tr><tr><td>200 °C 뜨임 후</td><td>HRC 52</td><td>20 J</td></tr><tr><td>600 °C 뜨임 후</td><td>HRC 28</td><td>70 J</td></tr></tbody></table></div></div>
+<div class="task-row"><b>1주 · 사용 조건별 목표표</b><p>㉠~㉢의 표면과 속에 요구되는 성질을 쓰고, 각 부품에서 우선할 성질을 쓰이는 장면과 연결하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>2주 · 선도 구간 표시도</b><p>가로축·세로축이 나타내는 양과 단위를 쓰고, (가) 선을 가열·유지·냉각 구간으로 나누어 서로 다른 선으로 표시하세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>3주 · 냉각 과정 대조표</b><p>(가)와 (나)에서 같은 구간과 다른 구간을 찾고, 냉각 선의 기울기 차이가 성질에 주는 영향을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>4주 · 성질 변화 메모</b><p>성질 자료로 뜨임 전후의 경도와 충격값 변화를 읽고, ㉠·㉢에 맞는 뜨임 온도와 얻는 점·감수할 점을 쓰세요.</p><div class="write"></div><div class="write"></div></div>
+<div class="task-row"><b>5주 · 목표 성질과 열처리 선도</b><p>새 부품 ㉣에 맞는 과정을 (가)~(다)에서 골라, 우선할 성질과 함께 가열·유지·냉각 순서로 선도 위에서 설명하세요.</p><div class="write"></div><div class="write"></div></div>
+<button id="print" type="button">빈 학습지 A4 인쇄</button></section>
+<section id="assignment"><h2>개인 파일 과제 · 목표 성질과 열처리 선도</h2><a href="#worksheet">부품 표·선도·성질 자료 다시 보기</a><form id="answer" data-tool="heatgoal" data-task="열처리 1~2차시 · 목표 성질에 맞는 열처리 과정 읽기"><div class="identity"><label>반<input name="cls" maxlength="40" required></label><label>번호<input name="num" maxlength="20" required></label><label>이름<input name="student" maxlength="40" required></label></div>
+<label>1주 · 사용 조건별 목표표<textarea name="part1" placeholder="㉠~㉢의 표면과 속에 요구되는 성질, 우선할 성질과 쓰이는 장면을 연결해 쓰세요." maxlength="600" required></textarea></label>
+<label>2주 · 선도 구간 표시도<textarea name="part2" placeholder="두 축이 나타내는 양과 단위, (가)의 가열·유지·냉각 구간이 어디서 어디까지인지 쓰세요." maxlength="600" required></textarea></label>
+<label>3주 · 냉각 과정 대조표<textarea name="part3" placeholder="(가)와 (나)의 같은 구간·다른 구간과, 냉각 기울기 차이가 성질에 주는 영향을 쓰세요." maxlength="600" required></textarea></label>
+<label>4주 · 성질 변화 메모<textarea name="part4" placeholder="뜨임 전후 경도·충격값 변화와, ㉠·㉢에 맞는 뜨임 온도의 얻는 점·감수할 점을 쓰세요." maxlength="600" required></textarea></label>
+<label>5주 · 목표 성질과 열처리 선도<textarea name="part5" placeholder="새 부품 ㉣에 맞는 과정을 고르고, 우선할 성질과 가열·유지·냉각 순서를 선도로 설명하세요." maxlength="800" required></textarea></label><button class="primary" type="submit">답안 파일 내려받기</button><p role="status" id="status"></p><p>내려받은 파일을 선생님이 안내한 곳에 제출하세요.</p></form></section><nav class="module-nav screen" aria-label="과목 안 이동"><a href="index.html">← 금속 열처리 홈(배우기·시뮬레이터)</a> <a href="index.html?assignment=compare">3~5차시 · 조건 비교 파일 과제 →</a></nav></main><script>'use strict';
+const slides = Array.from(document.querySelectorAll('.slide'));
+const prev = document.querySelector('#prev');
+const next = document.querySelector('#next');
+let current = 0;
+
+function showSlide(index) {
+  current = index;
+  slides.forEach((slide, i) => slide.hidden = i !== index);
+  document.querySelector('#position').textContent = (index + 1) + ' / ' + slides.length;
+  prev.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+}
+prev.addEventListener('click', () => showSlide(current - 1));
+next.addEventListener('click', () => showSlide(current + 1));
+showSlide(0);
+
+document.querySelectorAll('.quick').forEach(card => {
+  const choices = card.querySelectorAll('button');
+  choices.forEach((button, index) => button.addEventListener('click', () => {
+    for (const choice of choices) choice.disabled = true;
+    const result = card.querySelector('[role=status]');
+    const correct = index === Number(card.dataset.correct);
+    result.textContent = (correct ? '맞았습니다. ' : '다시 살펴보세요. ') + card.dataset.explanation;
+  }));
+});
+document.querySelector('#print').addEventListener('click', () => window.print());
+
+const form = document.querySelector('#answer');
+let previous = '';
+let id = '';
+form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  for (const field of form.querySelectorAll('[required]')) {
+    if (!field.value.trim()) {
+      field.setCustomValidity('내용을 입력하세요.');
+      field.reportValidity();
+      return;
+    }
+  }
+  const read = key => form.elements.namedItem(key).value.trim();
+  const answers = Array.from(form.querySelectorAll('textarea'), field =>
+    field.labels[0].textContent.trim() + ' · ' + field.value.trim());
+  const payload = {type:'practice-answer-v1', tool:form.dataset.tool, cls:read('cls'), num:read('num'),
+    name:read('student'), task:form.dataset.task, answers};
+  const signature = JSON.stringify(payload);
+  if (previous !== signature) { id = crypto.randomUUID(); previous = signature; }
+  const file = new Blob([JSON.stringify({...payload,id},null,2)], {type:'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = [payload.cls,payload.num,payload.name,payload.tool].join('_').replace(/[<>:"/\\|?*]/g,'_') + '.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),30000);
+  document.querySelector('#status').textContent = '답안 파일을 내려받았습니다. 선생님이 안내한 곳에 제출하세요.';
+});</script>
+<script src="https://hongyul67-cpu.github.io/links/answer-submit.js" defer></script>
+</body></html>
