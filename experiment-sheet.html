@@ -14,11 +14,75 @@ table{border-collapse:collapse;width:100%;margin:8px 0}th,td{border:1px solid #4
 @media(max-width:520px){main,nav{padding:12px;margin:6px}h1{font-size:1.4rem}}
 @page{size:A4 portrait;margin:15mm}
 @media print{body,th{background:white}body{font-size:11pt}nav{display:none}main{margin:0;padding:0;max-width:none}.lines{height:15mm;border-bottom:1px solid #888}td{height:9mm}h2{margin-top:5mm}}
+#slides{max-width:940px;margin:16px auto;background:white;color:#172e2c;font-size:clamp(16px,1.6vw,21px);word-break:keep-all;overflow-wrap:anywhere}
+#slides article,#practice{padding:clamp(16px,3vw,36px)}
+#slides h1{font-size:clamp(24px,3vw,36px);line-height:1.28}
+#slides h2{margin:0 0 8px;font-size:1.08em}
+#slides a{color:#13534a;font-weight:650;text-underline-offset:4px}
+#slides button,#slides select{font-size:.9em;padding:8px 13px}
+#slides button:disabled{background:#e5ece9;color:#445653;cursor:default}
+#slides .kicker{font-size:.83em;font-weight:700;color:#24655d;margin-top:0}
+.lesson-head,.lesson-foot,.turn,#choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lesson-head,.lesson-foot{padding:12px 20px;background:#d6eae3;font-size:.9em}
+.lesson-head,.turn{justify-content:space-between}
+.lesson-foot{gap:12px 26px}
+#slides .demo{border-left:4px solid #186556;background:#eff7f3;padding:14px 18px;margin:18px 0}
+#slides table{font-size:.92em;table-layout:fixed;margin:12px 0;background:white}
+#slides th,#slides td{width:auto;padding:7px 4px;text-align:center;border-color:#96afa8}
+#slides th{background:#dcece6}
+#slides #transfer{font-weight:650;margin:14px 0}
+#practice{border-top:1px solid #bfd4cc;scroll-margin-top:10px}
+#feedback:not(:empty){margin-top:14px;padding:12px 16px;background:#fff2cf}
+#choices button[aria-pressed="true"]{outline:3px solid #ad6d00}
+@media(max-width:520px){
+  #slides{margin:6px}
+  #slides .demo{padding:12px 8px}
+  #slides table{font-size:14px;table-layout:auto}
+  #slides th,#slides td{padding:6px 1px}
+  #slides .turn button{padding:8px}
+  #slides .turn a{font-size:15px}
+}
+@media print{#slides{display:none}}
 </style>
 </head>
 <body>
+<section id="slides" aria-label="열처리 조건 비교 수업">
+  <div class="lesson-head">
+    <a href="index.html">열처리 홈</a>
+    <label>수업 주차 <select id="week"></select></label>
+  </div>
+  <article>
+    <p class="kicker" id="topic"></p>
+    <h1 id="title"></h1>
+    <p id="concept"></p>
+    <div class="demo">
+      <h2>롤러 축으로 함께 읽기</h2>
+      <p id="setup"></p>
+      <table id="example"></table>
+      <p id="explain"></p>
+    </div>
+    <p id="transfer"></p>
+    <div class="turn">
+      <button id="prev" type="button">이전 주</button>
+      <a id="sheet"></a>
+      <button id="next" type="button">다음 주</button>
+    </div>
+  </article>
+  <div id="practice">
+    <h2>확인 연습</h2>
+    <p id="question"></p>
+    <div id="choices"></div>
+    <p id="feedback" role="status"></p>
+  </div>
+  <div class="lesson-foot">
+    <a href="#record">조건 비교 기록지</a>
+    <a href="handout/m2-plus.html">기초·심화 보충지</a>
+    <a id="semester">17주 작업표</a>
+  </div>
+</section>
+<script src="comparison.js"></script>
 <nav aria-label="학습지 도구"><a href="index.html?assignment=compare">열처리 조건 비교 파일 과제 열기</a><button onclick="window.print()">기록지 인쇄</button></nav>
-<main>
+<main id="record">
 <h1>열처리 조건을 하나만 바꾸면?</h1>
 <p class="name">반 ______　번호 ______　이름 ______________</p>
 <p>같은 강종으로 모형을 두 번 실행하세요. 두 번째 실행에서는 가열 온도·유지시간·냉각 방법 중 하나만 바꿉니다.</p>
