@@ -76,7 +76,7 @@ var FIGS = (function () {
     } },
 
   hold: { cards: ['열처리란?'],
-    cap: '유지시간 — 겉만 데워진 상태에서 꺼내면 속은 굳지 않는다. 속까지 같은 온도가 될 때까지 둔다',
+    cap: '유지시간 — 표면과 중심의 온도 차이가 줄어드는 과정',
     draw: function () {
       var s = '';
       /* 가열 직후 */
@@ -101,7 +101,7 @@ var FIGS = (function () {
 
   /* ─────────── 4대 열처리 ─────────── */
   four: { cards: ['4대 열처리', '열처리 선도'],
-    cap: '같은 온도로 데워도 식히는 속도에 따라 네 갈래 — 담금질한 것은 A1 아래로 다시 데워 뜨임한다',
+    cap: '가열·유지·냉각 이력이 다른 네 가지 열처리 — 담금질한 것은 A1 아래로 다시 데워 뜨임한다',
     draw: function () {
       var s = axes(40, 236, 312, 36, '시간', '온도');
       s += line(40, 122, 305, 122, { c: C.sub, w: 1, dash: '5 4' }) + t(300, 110, 'A1', { a: 'e', size: 14, c: C.sub, b: 1 });
@@ -131,24 +131,24 @@ var FIGS = (function () {
     } },
 
   hentai: { cards: ['4대 열처리'],
-    cap: '변태점 — 담금질은 A3(과공석강은 A1)보다 30~50℃ 높게 데워 전부 오스테나이트로 만든다',
+    cap: '상태도 예시 — 탄소량 0.45%에서 A₁과 A₃를 비교한다',
     draw: function () {
       var X = function (c) { return 70 + c * 300; }, Y = function (T) { return 250 - (T - 650) * 0.66; };
       var s = axes(70, 250, 450, 40, '탄소량(%)', '온도');
       /* 담금질 온도 띠 (A3/A1 + 30~50℃) */
-      var a3 = [[0, 910], [0.1, 870], [0.2, 845], [0.3, 815], [0.4, 790], [0.5, 770], [0.6, 752], [0.7, 732], [0.77, 723]];
+      var a3 = [[0, 910], [0.1, 870], [0.2, 845], [0.3, 815], [0.4, 790], [0.5, 770], [0.6, 752], [0.7, 732], [0.77, 727]];
       var up = [], dn = [];
       a3.forEach(function (p) { up.push([X(p[0]), Y(p[1] + 50)]); dn.push([X(p[0]), Y(p[1] + 30)]); });
       up.push([X(1.2), Y(773)]); dn.push([X(1.2), Y(753)]);
       s += F.poly(up.concat(dn.reverse()), { close: 1, fill: C.orangeL, c: C.orange, w: 1, dash: '4 3' });
       /* A3 · A1 · Acm */
       s += F.poly(a3.map(function (p) { return [X(p[0]), Y(p[1])]; }), { c: C.red, w: 2.6 });
-      s += line(X(0.02), Y(723), X(1.2), Y(723), { c: C.blue, w: 2.6 });
-      s += F.poly([[X(0.77), Y(723)], [X(0.9), Y(775)], [X(1.05), Y(830)], [X(1.2), Y(880)]], { c: C.purple, w: 2.2 });
-      s += dot(X(0.77), Y(723), 5, C.purple);
+      s += line(X(0.02), Y(727), X(1.2), Y(727), { c: C.blue, w: 2.6 });
+      s += F.poly([[X(0.77), Y(727)], [X(0.9), Y(775)], [X(1.05), Y(830)], [X(1.2), Y(880)]], { c: C.purple, w: 2.2 });
+      s += dot(X(0.77), Y(727), 5, C.purple);
       s += t(X(0.07), Y(838), 'A3', { b: 1, c: C.red });
       s += t(X(1.2) - 2, Y(890) - 12, 'Acm', { a: 'e', b: 1, c: C.purple, size: 15 });
-      s += t(X(0.9), Y(723) + 15, 'A1  723℃', { b: 1, c: C.blue, size: 15 });
+      s += t(X(0.9), Y(727) + 15, 'A1  727℃', { b: 1, c: C.blue, size: 15 });
       s += t(X(0.62), Y(872), '오스테나이트 (γ)', { a: 'm', b: 1, size: 17, c: C.orange });
       s += callout(X(0.2), Y(870), X(0.3), Y(935), '담금질 가열 온도', { c: C.orange, tc: C.orange, b: 1, size: 14 });
       /* SM45C */
@@ -161,17 +161,17 @@ var FIGS = (function () {
 
   /* ─────────── 냉각속도 ─────────── */
   mass: { cards: ['냉각속도'],
-    cap: '질량효과 — 굵은 탄소강은 속이 천천히 식어 겉만 굳는다. 합금강(Cr·Mo)은 기름으로도 속까지 굳는다',
+    cap: '질량효과 — 같은 강에서 지름이 다른 두 시편과 경화능이 더 높은 합금강을 비교한 예',
     draw: function () {
       var s = '';
       s += F.circle(96, 104, 62, { fill: C.redL, c: C.red, w: 2 }) + F.circle(96, 104, 32, { fill: C.blueL, c: C.blue, w: 1.6 });
       s += t(96, 104, '무름', { a: 'm', b: 1, size: 15, c: C.blue, halo: false });
-      s += t(96, 184, '굵은 탄소강', { a: 'm', b: 1 }) + t(96, 204, '겉만 굳는다', { a: 'm', size: 14, c: C.red, b: 1 });
+      s += t(96, 184, '굵은 탄소강', { a: 'm', b: 1 }) + t(96, 204, '표면 위주 경화', { a: 'm', size: 14, c: C.red, b: 1 });
       s += F.circle(240, 104, 30, { fill: C.redL, c: C.red, w: 2 });
       s += t(240, 184, '가는 탄소강', { a: 'm', b: 1 }) + t(240, 204, '속까지 굳는다', { a: 'm', size: 14, c: C.sub });
       s += F.circle(384, 104, 62, { fill: C.redL, c: C.red, w: 2 });
       s += t(384, 104, 'Cr · Mo', { a: 'm', b: 1, size: 15, c: C.red, halo: false });
-      s += t(384, 184, '굵은 합금강', { a: 'm', b: 1 }) + t(384, 204, '기름으로도 속까지', { a: 'm', size: 14, c: C.green, b: 1 });
+      s += t(384, 184, '굵은 합금강', { a: 'm', b: 1 }) + t(384, 204, '깊은 경화 예', { a: 'm', size: 14, c: C.green, b: 1 });
       s += box(24, 222, 16, 14, { fill: C.redL, c: C.red, r: 2, w: 1.2 }) + t(46, 229, '굳은 부분(마르텐사이트)', { size: 13 });
       s += box(250, 222, 16, 14, { fill: C.blueL, c: C.blue, r: 2, w: 1.2 }) + t(272, 229, '덜 굳은 부분', { size: 13 });
       return F.svg(480, 248, s);
@@ -179,9 +179,9 @@ var FIGS = (function () {
 
   /* ─────────── 금속조직 ─────────── */
   micro4: { cards: ['금속조직'],
-    cap: '빨리 식힐수록 단단한 조직 — 마르텐사이트 > 트루스타이트 > 소르바이트 > 펄라이트 (마-트-소-펄)',
+    cap: '같은 강의 교재상 상대 경도 예시. 특정 냉각재와 조직은 일대일로 대응하지 않는다',
     draw: function () {
-      var s = '', nm = ['마르텐사이트', '트루스타이트', '소르바이트', '펄라이트'], cl = ['수냉', '유냉', '공냉', '노냉'],
+      var s = '', nm = ['마르텐사이트', '트루스타이트', '소르바이트', '펄라이트'], cl = ['경도 높음', '비교 예', '비교 예', '경도 낮음'],
         h = [150, 112, 76, 44], fc = [C.redL, C.orangeL, C.blueL, C.greenL], sc = [C.red, C.orange, C.blue, C.green];
       s += arrow(24, 196, 24, 30, { w: 1.6, head: 9, c: C.sub }) + t(34, 34, '경도', { size: 14, b: 1, c: C.sub });
       for (var i = 0; i < 4; i++) {
@@ -236,7 +236,7 @@ var FIGS = (function () {
 
   /* ─────────── 불꽃시험 ─────────── */
   spark3: { cards: ['불꽃시험'],
-    cap: '탄소가 많을수록 파열(별)이 많고, Cr·W 같은 합금 원소가 들면 불꽃이 짧고 어두워진다',
+    cap: '비슷한 탄소강의 파열과 합금강의 예를 함께 비교한다. 합금 조성에 따라 모양은 다르다',
     draw: function () {
       var s = grinder(48, 128, 32), o = [82, 128], i, rows = [60, 128, 196];
       /* 저탄소 — 길고 곧은 선, 파열 거의 없음 */
@@ -250,7 +250,7 @@ var FIGS = (function () {
       s += dot(194, rows[2] + 8, 3, C.red);
       s += t(296, rows[0] - 10, '저탄소강', { b: 1, c: C.orange }) + t(296, rows[0] + 12, '곧은 선 · 파열 적음', { size: 13, c: C.sub });
       s += t(296, rows[1] - 10, '고탄소강', { b: 1, c: C.red }) + t(296, rows[1] + 12, '파열(별)이 많다', { size: 13, c: C.sub });
-      s += t(296, rows[2] - 10, '합금강 (Cr · W)', { b: 1, c: '#9a3412' }) + t(296, rows[2] + 12, '짧고 어둡다 · 억제', { size: 13, c: C.sub });
+      s += t(296, rows[2] - 10, '합금강의 한 예', { b: 1, c: '#9a3412' }) + t(296, rows[2] + 12, '짧고 어두운 예', { size: 13, c: C.sub });
       s += box(20, 230, 440, 34, { fill: C.blueL, c: C.blue, w: 1.2 }) +
         t(240, 247, '보는 것 — 유선 · 파열 · 색', { a: 'm', b: 1, size: 15, c: C.blue, halo: false, ans: 1 });
       return F.svg(480, 276, s);
@@ -276,7 +276,7 @@ var FIGS = (function () {
 
   /* ─────────── 강종 기호 ─────────── */
   codeparse: { cards: ['강종 기호'],
-    cap: '강종 기호는 조각내서 읽는다 — SM45C 의 45 는 탄소 0.45%',
+    cap: '강종 기호는 조각내서 읽는다 — SM45C 의 45 는 탄소 약 0.45%',
     draw: function () {
       var s = '';
       function row(y, parts, notes, colors) {
@@ -289,7 +289,7 @@ var FIGS = (function () {
         return o;
       }
       var cS = [C.grayL, C.ink], cB = [C.blueL, C.blue], cR = [C.redL, C.red], cG = [C.greenL, C.green], cP = [C.purpleL, C.purple];
-      s += row(20, ['S', 'M', '45', 'C'], ['강(Steel)', '기계구조용', '탄소 0.45%', '탄소강'], [cS, cB, cR, cB]);
+      s += row(20, ['S', 'M', '45', 'C'], ['강(Steel)', '기계구조용', '탄소 약 0.45%', '탄소강'], [cS, cB, cR, cB]);
       s += row(118, ['S', 'C', 'M', '4', '40'], ['강', '크롬 Cr', '몰리브덴 Mo', '합금량 구분', '탄소 약 0.40%'], [cS, cG, cP, [C.grayL, C.sub], cR]);
       s += box(20, 212, 440, 56, { fill: C.yellowL, c: C.orange, w: 1.2 });
       s += t(240, 230, 'ST 로 시작하면 공구강 (T = Tool)', { a: 'm', b: 1, size: 15, c: C.orange, halo: false });
@@ -299,7 +299,7 @@ var FIGS = (function () {
 
   /* ─────────── 실기 조건 ─────────── */
   temper: { cards: ['실기 조건'],
-    cap: '뜨임(템퍼링) 온도가 높을수록 경도는 내려가고 인성은 올라간다 — 요구 경도에 맞춰 온도를 고른다',
+    cap: '일반 탄소강의 뜨임 경향을 나타낸 모식도. 실제 열처리 조건은 작업표를 확인한다',
     draw: function () {
       var s = axes(60, 200, 452, 36, '', '');
       s += t(52, 44, 'HRC', { a: 'e', size: 14, b: 1, c: C.sub });
