@@ -95,7 +95,7 @@ var FIGS = (function () {
       s += box(290, 52, 140, 96, { fill: C.redL, c: C.red, r: 6, label: '속까지 같은 온도', size: 15, lc: C.red });
       s += t(360, 172, '→ 담금질하면 속까지 굳는다', { a: 'm', size: 14, c: C.green, b: 1 });
       s += box(20, 204, 440, 38, { fill: C.yellowL, c: C.orange, w: 1.2 }) +
-        t(240, 223, '두꺼울수록 오래 — 교재: 두께 25mm 당 20~30분', { a: 'm', b: 1, size: 15, c: C.orange, halo: false });
+        t(240, 223, '필요한 시간은 강종·두께·설비 조건을 함께 확인', { a: 'm', b: 1, size: 15, c: C.orange, halo: false });
       return F.svg(480, 256, s);
     } },
 
