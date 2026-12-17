@@ -369,6 +369,7 @@ footer{text-align:center;color:var(--dim);font-size:.78rem;padding:24px 0 10px}
 
 <!-- match play -->
 <section id="matchplay" class="view hidden">
+  <button type="button" class="btn" id="matchAgain" hidden onclick="startMatch()">새로 섞어 다시 하기</button>
   <button class="back" onclick="go('game')">← 게임선택</button>
   <div class="gamehud">
     <div class="hudbox"><small>맞춘 짝</small><span id="mDone">0/6</span></div>
@@ -1042,12 +1043,11 @@ function quizDone(){
   const pct=Math.round(Q.correct/Q.list.length*100);
   if(window.RankKit) RankKit.award(pct, '열처리 — 개념 게임');   /* 랭킹전 RP 정산 */
   clearBanner(`🎮 ${Q.score}점!`);
-  setTimeout(()=>{
     $('qText').innerHTML=`<div class="result"><div class="big" style="color:var(--hot2)">게임 ${Q.score}점</div><div>정답 ${Q.correct} / ${Q.list.length} · 정답률 ${pct}%</div>
       <div class="grade">${pct>=80?'🏆 훌륭해요!':pct>=50?'👍 좋아요!':'💪 다시 도전!'}</div></div>`;
     $('qOpts').innerHTML='<button class="btn" style="width:100%" onclick="go(\'game\')">다른 게임 하기 →</button>';
+    const again=document.createElement('button');again.type='button';again.className='btn';again.textContent='같은 게임 다시 하기';again.onclick=()=>startQuiz(Q.mode);$('qOpts').prepend(again);
     $('qNo').textContent='완료';
-  },1400);
 }
 
 /* =================== GAME: MATCH =================== */
@@ -1061,7 +1061,7 @@ const MATCH=[
 ];
 let M={sel:null,done:0,try:0};
 function startMatch(){
-  M={sel:null,done:0,try:0};go('matchplay');
+  M={sel:null,done:0,try:0};$('matchAgain').hidden=true;go('matchplay');
   const L=shuffle(MATCH),R=shuffle(MATCH);
   $('mLeft').innerHTML=L.map(p=>`<button class="mitem" data-k="${p[0]}">${p[0]}</button>`).join('');
   $('mRight').innerHTML=R.map(p=>`<button class="mitem" data-k="${p[0]}">${p[1]}</button>`).join('');
@@ -1080,7 +1080,7 @@ function pickMatch(b){
     M.sel.classList.add('done');b.classList.add('done');M.sel.classList.remove('sel');
     M.sel.disabled=true;b.disabled=true;M.done++;$('mDone').textContent=M.done+'/6';addPts(3);toast('짝 성공! +3 ⭐');
     M.sel=null;
-    if(M.done===6)clearBanner('🧩 전부 연결!');
+    if(M.done===6){$('matchAgain').hidden=false;clearBanner('🧩 전부 연결!');}
   }else{
     const a=M.sel;a.classList.add('wrong');b.classList.add('wrong');a.classList.remove('sel');
     setTimeout(()=>{a.classList.remove('wrong');b.classList.remove('wrong');},600);
